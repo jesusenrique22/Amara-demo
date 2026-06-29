@@ -5,6 +5,7 @@ import React, {
   useContext,
   useState,
   useCallback,
+  useEffect,
   useRef,
   type ReactNode,
 } from "react";
@@ -119,11 +120,11 @@ const botResponses: Record<string, string[]> = {
     "Nuestro equipo le atenderá en breve. ¿Tiene alguna otra pregunta?",
   ],
   medical: [
-    "María, gracias por su mensaje. Lo revisaré ahora. 🩺",
+    "María, gracias por su mensaje. Lo revisaré ahora. ✨",
     "Excelente consulta. La respondo en detalle en la próxima sesión.",
-    "Recuerde continuar con su plan de hidratación. ¡Va muy bien!",
-    "Sí, puede hacer esa sustitución con moderación. Anotado en su expediente.",
-    "Le recomiendo descansar bien esta noche. ¡Su evolución es notable! ⭐",
+    "Recuerde continuar con su rutina de hidratación. ¡Va muy bien!",
+    "Sí, puede hacerse ese tratamiento de secado. Anotado en su ficha.",
+    "Le recomiendo aplicar su gel calmante esta noche. ¡Su evolución es notable! ✨",
   ],
 };
 
@@ -136,10 +137,22 @@ export function PatientProvider({ children }: { children: ReactNode }) {
   const selectedClinic = terracota;
 
   // Citas
-  const [upcomingAppointments, setUpcomingAppointments] = useState<Appointment[]>(
-    initialAppointments.upcoming
-  );
+  // Load from localStorage if available (shared with doctor portal)
+  const [upcomingAppointments, setUpcomingAppointments] = useState<Appointment[]>(() => {
+    if (typeof window === "undefined") return initialAppointments.upcoming;
+    try {
+      const stored = localStorage.getItem("amara_appointments");
+      return stored ? JSON.parse(stored) : initialAppointments.upcoming;
+    } catch {
+      return initialAppointments.upcoming;
+    }
+  });
   const [pastAppointments] = useState<Appointment[]>(initialAppointments.history);
+
+  // Keep localStorage in sync
+  useEffect(() => {
+    localStorage.setItem("amara_appointments", JSON.stringify(upcomingAppointments));
+  }, [upcomingAppointments]);
 
   // Nutrición
   const [meals, setMeals] = useState<MealEntry[]>(
@@ -163,11 +176,22 @@ export function PatientProvider({ children }: { children: ReactNode }) {
   /* ---------- Citas ---------- */
 
   const addAppointment = useCallback((apt: Appointment) => {
-    setUpcomingAppointments((prev) => [apt, ...prev]);
+    setUpcomingAppointments((prev) => {
+      const next = [apt, ...prev];
+      localStorage.setItem("amara_appointments", JSON.stringify(next));
+      // Dispatch a custom event so the doctor portal can refresh
+      window.dispatchEvent(new Event("amara_appointments_changed"));
+      return next;
+    });
   }, []);
 
   const cancelAppointment = useCallback((id: string) => {
-    setUpcomingAppointments((prev) => prev.filter((a) => a.id !== id));
+    setUpcomingAppointments((prev) => {
+      const next = prev.filter((a) => a.id !== id);
+      localStorage.setItem("amara_appointments", JSON.stringify(next));
+      window.dispatchEvent(new Event("amara_appointments_changed"));
+      return next;
+    });
   }, []);
 
   /* ---------- Nutrición ---------- */

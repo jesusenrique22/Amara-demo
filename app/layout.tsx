@@ -23,14 +23,14 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "Terracota · Estética & Spa | Maracaibo",
+  title: "Amara Studio · Depilación Láser & Estética | Maracaibo",
   description:
-    "Estética avanzada, masajes terapéuticos, bioestimuladores, bótox y depilación láser en Maracaibo, Venezuela.",
+    "Centro de depilación láser de última generación Alma Soprano y Láser Candela en Maracaibo. Servicios premium de cabello, uñas, cejas y maquillaje.",
   manifest: "/manifest.json",
   appleWebApp: {
     capable: true,
     statusBarStyle: "black-translucent",
-    title: "Terracota",
+    title: "Amara Studio",
   },
 };
 
@@ -39,7 +39,7 @@ export const viewport: Viewport = {
   initialScale: 1,
   maximumScale: 1,
   userScalable: false,
-  themeColor: "#c2b280",
+  themeColor: "#E2DFD2",
 };
 
 export default function RootLayout({
@@ -57,7 +57,7 @@ export default function RootLayout({
       <head>
         <script
           dangerouslySetInnerHTML={{
-            __html: `(function(){try{var t=localStorage.getItem('terracota-theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();`,
+            __html: `(function(){try{var t=localStorage.getItem('amara-theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();`,
           }}
         />
       </head>

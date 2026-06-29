@@ -1,5 +1,5 @@
 /* ====================================================
-   TERRACOTA — Menú de Servicios (brochure)
+   AMARA STUDIO — Menú de Servicios (brochure)
    ==================================================== */
 
 export interface MenuItem {
@@ -10,7 +10,7 @@ export interface MenuItem {
 
 export interface MenuCategory {
   id: string;
-  group: "facial" | "corporal" | "laser" | "spa" | "salud";
+  group: "laser" | "cabello" | "unas" | "cejas" | "makeup";
   title: string;
   subtitle?: string;
   note?: string;
@@ -18,183 +18,85 @@ export interface MenuCategory {
 }
 
 export const menuGroups = [
-  { id: "facial", label: "Facial" },
-  { id: "corporal", label: "Corporal" },
-  { id: "laser", label: "Láser" },
-  { id: "spa", label: "Spa & masajes" },
-  { id: "salud", label: "Salud" },
+  { id: "laser", label: "Depilación Láser" },
+  { id: "cabello", label: "Cabello & Peinado" },
+  { id: "unas", label: "Nail Spa" },
+  { id: "cejas", label: "Cejas & Pestañas" },
+  { id: "makeup", label: "Maquillaje" },
 ] as const;
 
 export const serviceMenu: MenuCategory[] = [
   {
-    id: "limpieza-facial",
-    group: "facial",
-    title: "Limpieza facial profunda",
-    subtitle: "Protocolo completo",
-    items: [
-      {
-        name: "Limpieza profunda + microdermoabrasión + hidratación + máscara LED",
-        price: "40$",
-        detail: "Incluye limpieza profunda, microdermoabrasión, hidratación facial y máscara LED.",
-      },
-    ],
-  },
-  {
-    id: "vitaminas-ncft",
-    group: "facial",
-    title: "Aplicación vitaminas NCFT",
-    items: [
-      { name: "Vial completo", price: "150$" },
-      { name: "Hydraligh", price: "90$" },
-      { name: "Team Glow", price: "60$" },
-      { name: "Enzimas PBSerum", price: "160$" },
-      { name: "Lemon Bottle", price: "120$" },
-    ],
-  },
-  {
-    id: "botox",
-    group: "facial",
-    title: "Aplicación de bótox",
-    subtitle: "G-Tox · Maxitox · Allergan · Dysport",
-    items: [{ name: "50 unidades", price: "130$" }],
-  },
-  {
-    id: "pdrn",
-    group: "facial",
-    title: "Aplicación PDRN",
-    items: [
-      { name: "PDRN esperma de salmón + HA", price: "90$" },
-      { name: "PDRN Cristal (esperma de salmón)", price: "130$" },
-      { name: "Exosomas", price: "100$" },
-    ],
-  },
-  {
-    id: "fotoage",
-    group: "facial",
-    title: "Tratamiento fotoage",
-    items: [
-      { name: "Lámpara de fotoage", price: "30$" },
-      { name: "Peeling de fotoage", price: "60$" },
-    ],
-  },
-  {
-    id: "laser-picosecond",
-    group: "laser",
-    title: "Láser picosecond",
-    items: [
-      { name: "Hollywood Peel", price: "50$" },
-      { name: "Barrido de cejas", price: "30$" },
-      { name: "Rejuvenecimiento facial", price: "30$" },
-      { name: "Eliminación de tatuajes", price: "desde 25$" },
-      { name: "Tratamiento de melasma", price: "30$" },
-    ],
-  },
-  {
     id: "depilacion-laser",
     group: "laser",
-    title: "Depilación láser",
-    subtitle: "Promo DIAMOND · ORO/DIAMOND",
-    note: "También trabajamos planes personalizados. Los paquetes cuentan con plan de financiamiento.",
+    title: "Depilación Láser Premium",
+    subtitle: "Plataformas Alma Soprano & Láser Candela",
+    note: "Nuestra tecnología es segura, indolora y eficaz para todo tipo de pieles. Contamos con planes de financiamiento.",
     items: [
       {
-        name: "Promo DIAMOND — 8 sesiones axila, pierna completa, bikini completo + interglúteo, bozo y pie",
+        name: "Promo DIAMOND — Axilas, pierna completa, bikini completo + interglúteo, bozo y pie",
         price: "8 cuotas de 72$",
+        detail: "Paquete completo de 8 sesiones diseñado para una depilación total con tecnología combinada.",
       },
+      {
+        name: "Cuerpo Completo (Full Body)",
+        price: "8 cuotas de 95$",
+        detail: "Incluye todas las zonas corporales y faciales en 8 sesiones personalizadas.",
+      },
+      { name: "Zonas Pequeñas (Bozo, mentón, patillas o axilas)", price: "15$ / sesión" },
+      { name: "Zonas Medianas (Media pierna, brazos o bikini corto)", price: "35$ / sesión" },
+      { name: "Zonas Grandes (Piernas completas, espalda o pecho completo)", price: "60$ / sesión" },
     ],
   },
   {
-    id: "maderoterapia",
-    group: "spa",
-    title: "Maderoterapia técnica Golden Girl",
-    note: "Cada sesión dura 60 min, excepto marcación abdominal (30–45 min).",
+    id: "estilismo-cabello",
+    group: "cabello",
+    title: "Estilismo & Salud Capilar",
+    subtitle: "Tratamientos de alta peluquería",
     items: [
-      { name: "Drenaje linfático", price: "5 sesiones · 75$" },
-      { name: "Maderoterapia", price: "5 sesiones · 70$" },
-      { name: "Metalterapia", price: "3 sesiones · 75$" },
+      { name: "Corte de Cabello Dama (Incluye lavado premium)", price: "25$" },
+      { name: "Secado & Planchado Editorial", price: "15$ - 30$", detail: "El costo varía según el largo y volumen de la hebra capilar." },
+      { name: "Ritual Hidratante Kérastase", price: "45$", detail: "Tratamiento de nutrición profunda personalizado para aportar brillo y suavidad extrema." },
+      { name: "Células Madre Capilares (Regeneración)", price: "60$", detail: "Tratamiento anti-frizz y reconstructor para cabellos maltratados químicamente." },
+      { name: "Balayage / Highlight Premium", price: "desde 120$", detail: "Técnica de decoloración artística que respeta la salud del cabello. Incluye matización y estilizado." },
     ],
   },
   {
-    id: "masajes",
-    group: "spa",
-    title: "Servicio de masajes",
-    note: "Cada sesión dura 60 min, excepto marcación abdominal (30–45 min).",
+    id: "nail-spa",
+    group: "unas",
+    title: "Nail Spa & Manicura",
+    subtitle: "Cuidado sofisticado para tus manos y pies",
     items: [
-      { name: "Marcación abdominal", price: "3 sesiones · 65$" },
-      { name: "Masaje descontracturante", price: "35$" },
-      { name: "Descarga muscular", price: "35$" },
-      { name: "Masaje relajante", price: "60$" },
-      { name: "Masaje relajante en pareja", price: "90$" },
+      { name: "Manicura Rusa + Esmaltado Semipermanente", price: "20$" },
+      { name: "Pedicura Clínica Premium + Exfoliación", price: "25$", detail: "Limpieza profunda de pies con exfoliante orgánico, hidratación y esmaltado." },
+      { name: "Sistema de Uñas Soft Gel", price: "35$", detail: "Extensión de uñas con tips de gel ultra delgados y esmaltado de larga duración." },
+      { name: "Acrílico Esculpido (Nivel Artístico)", price: "desde 45$" },
+      { name: "Retiro de Sistema + Manicura Básica", price: "12$" },
     ],
   },
   {
-    id: "post-operatorio",
-    group: "spa",
-    title: "Masaje post operatorio",
-    subtitle: "Con evaluación previa",
-    note: "Cada sesión dura 1 hora.",
-    items: [{ name: "Paquete de 10 sesiones", price: "200$" }],
-  },
-  {
-    id: "ultracavitacion",
-    group: "corporal",
-    title: "Ultracavitación y radiofrecuencia",
-    items: [{ name: "Paquete de 5 sesiones", price: "90$" }],
-  },
-  {
-    id: "jordi-shape",
-    group: "corporal",
-    title: "Jordi Shape",
-    note: "Cada sesión dura 1 hora.",
+    id: "cejas-pestanas",
+    group: "cejas",
+    title: "Diseño de Mirada",
+    subtitle: "Perfilado y realce natural",
     items: [
-      { name: "Corporal — sesión individual", price: "60$" },
-      { name: "Corporal — 4 sesiones", price: "200$" },
-      { name: "Facial — sesión individual", price: "60$" },
-      { name: "Facial — 4 sesiones", price: "200$" },
+      { name: "Diseño & Perfilado de Cejas con Hilo Orgánico", price: "12$" },
+      { name: "Tinte de Cejas con Henna (Efecto sombreado)", price: "8$" },
+      { name: "Laminado de Cejas (Brow Lamination)", price: "25$", detail: "Perfilado, fijación de vello y nutrición para cejas más pobladas y peinadas." },
+      { name: "Lifting de Pestañas + Queratina + Tinte", price: "30$", detail: "Curvatura natural de tus pestañas que dura de 6 a 8 semanas." },
+      { name: "Extensiones de Pestañas Pelo a Pelo (Clásicas)", price: "40$" },
+      { name: "Extensiones de Pestañas Volumen Ruso", price: "55$" },
     ],
   },
   {
-    id: "em-slim",
-    group: "corporal",
-    title: "EM Slim",
-    note: "Cada sesión dura 1 hora con activación de punto de drenaje.",
+    id: "maquillaje-profesional",
+    group: "makeup",
+    title: "Maquillaje Profesional",
+    subtitle: "Técnicas de tendencia de alta duración",
     items: [
-      { name: "Sesión individual", price: "20$" },
-      { name: "Paquete 5 sesiones", price: "90$" },
-    ],
-  },
-  {
-    id: "luz-infrarroja",
-    group: "corporal",
-    title: "Terapia luz infrarroja",
-    items: [
-      { name: "Sesión individual", price: "25$" },
-      { name: "Paquete 5 sesiones", price: "100$" },
-    ],
-  },
-  {
-    id: "sueroterapia",
-    group: "salud",
-    title: "Sueroterapia",
-    subtitle: "Servicio de enfermería",
-    note: "Consulta disponibilidad y precios según protocolo personalizado.",
-    items: [
-      { name: "Cóctel Myer + glutation + licina HCL", price: "Consultar" },
-      { name: "Cóctel Myer — aumento de energía", price: "Consultar" },
-      { name: "Cóctel belleza", price: "Consultar" },
-      { name: "Reparación del intestino saludable", price: "Consultar" },
-      { name: "Infusión IV para migraña y dolor de cabeza", price: "Consultar" },
-      { name: "Recuperación de viaje o jet lag", price: "Consultar" },
-      { name: "Pérdida de peso", price: "Consultar" },
-      { name: "Goteo NAD", price: "Consultar" },
-      { name: "Hidratación", price: "Consultar" },
-      { name: "Resfriado y gripe", price: "Consultar" },
-      { name: "Náuseas, vómito y diarrea", price: "Consultar" },
-      { name: "Inmune", price: "Consultar" },
-      { name: "Resaca", price: "Consultar" },
-      { name: "Quemaduras de sol", price: "Consultar" },
-      { name: "Vitamina C", price: "Consultar" },
-      { name: "Infusión de apoyo detox", price: "Consultar" },
-      { name: "Infusión de aminoácidos", price: "Consultar" },
+      { name: "Maquillaje Social Premium", price: "45$", detail: "Incluye preparación de piel con productos de alta gama y pestañas corridas." },
+      { name: "Maquillaje de Novias / Quinceañeras", price: "80$", detail: "Maquillaje de larga duración, pestañas individuales y fijador de alta resistencia. Incluye prueba previa." },
+      { name: "Maquillaje Express / Glow Skin", price: "30$", detail: "Makeup sutil para el día a día que realza la intensidad de tu mirada y la luz de tu rostro." },
     ],
   },
 ];

@@ -15,10 +15,10 @@ import { cn } from "@/lib/utils";
 import { TrendingDown, TrendingUp } from "lucide-react";
 
 const metrics = [
-  { key: "peso", label: "Peso", color: "#c2b280", unit: "kg" },
-  { key: "grasa", label: "Grasa", color: "#b45454", unit: "%" },
-  { key: "musculo", label: "Músculo", color: "#4a7c59", unit: "%" },
-  { key: "cintura", label: "Cintura", color: "#1e1e1e", unit: "cm" },
+  { key: "peso",    label: "Densidad",    color: "#938a75", unit: "%" },
+  { key: "grasa",   label: "Grosor",      color: "#bcae97", unit: "%" },
+  { key: "musculo", label: "Hidratación", color: "#6a8d73", unit: "%" },
+  { key: "cintura", label: "Área Vello",  color: "#121212", unit: "%" },
 ] as const;
 
 type MetricKey = (typeof metrics)[number]["key"];
@@ -99,12 +99,12 @@ export function MetricChart() {
             <CartesianGrid strokeDasharray="4 4" stroke="#f3f0ec" vertical={false} />
             <XAxis
               dataKey="month"
-              tick={{ fontSize: 10, fill: "#8f6765" }}
+              tick={{ fontSize: 10, fill: "#a09886" }}
               axisLine={false}
               tickLine={false}
             />
             <YAxis
-              tick={{ fontSize: 10, fill: "#8f6765" }}
+              tick={{ fontSize: 10, fill: "#a09886" }}
               axisLine={false}
               tickLine={false}
               domain={["auto", "auto"]}

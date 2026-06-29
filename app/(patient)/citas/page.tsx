@@ -15,7 +15,7 @@ import { PageHeader } from "@/components/layout/page-header";
 import { Button } from "@/components/ui/button";
 import { professionals, services } from "@/lib/mock-data";
 import type { Appointment } from "@/lib/mock-data";
-import { getClinicLocationLabel, terracota } from "@/lib/clinics";
+import { getClinicLocationLabel, amara as terracota } from "@/lib/clinics";
 import { cn } from "@/lib/utils";
 import { usePatient } from "@/lib/patient-context";
 
@@ -221,7 +221,7 @@ export default function CitasPage() {
               {/* Step 1: Servicio */}
               {step === 1 && (
                 <div className="space-y-3">
-                  <p className="text-sm font-semibold text-white">Seleccione el servicio</p>
+                  <p className="text-sm font-semibold text-charcoal">Seleccione el servicio</p>
                   {services.map((s) => (
                     <button
                       key={s.id}
@@ -230,16 +230,16 @@ export default function CitasPage() {
                         "w-full rounded-2xl border p-4 text-left transition-all",
                         selectedService === s.id
                           ? "border-gold bg-gold-subtle shadow-sm"
-                          : "border-border bg-surface hover:border-white/15"
+                          : "border-border bg-surface hover:border-stone-300"
                       )}
                     >
                       <div className="flex items-center justify-between">
-                        <p className="text-sm font-semibold text-white">{s.name}</p>
+                        <p className="text-sm font-semibold text-charcoal">{s.name}</p>
                         {selectedService === s.id && (
-                          <Check className="h-4 w-4 text-gold" />
+                          <Check className="h-4 w-4 text-gold-dark" />
                         )}
                       </div>
-                      <p className="mt-1 text-xs text-white/40">{s.duration} · {s.price}</p>
+                      <p className="mt-1 text-xs text-muted">{s.duration} · {s.price}</p>
                     </button>
                   ))}
                   <Button className="w-full" disabled={!selectedService} onClick={() => setStep(2)}>
@@ -251,7 +251,7 @@ export default function CitasPage() {
               {/* Step 2: Profesional */}
               {step === 2 && (
                 <div className="space-y-3">
-                  <p className="text-sm font-semibold text-white">Elija al profesional</p>
+                  <p className="text-sm font-semibold text-charcoal">Elija al profesional</p>
                   {professionals.map((p) => (
                     <button
                       key={p.id}
@@ -269,11 +269,11 @@ export default function CitasPage() {
                         </div>
                         <div className="flex-1">
                           <div className="flex items-center justify-between">
-                            <p className="text-sm font-semibold text-white">{p.name}</p>
-                            {selectedPro === p.id && <Check className="h-4 w-4 text-gold" />}
+                            <p className="text-sm font-semibold text-charcoal">{p.name}</p>
+                            {selectedPro === p.id && <Check className="h-4 w-4 text-gold-dark" />}
                           </div>
-                          <p className="text-xs text-white/40">{p.specialty}</p>
-                          <p className="text-xs text-gold">{p.instagram}</p>
+                          <p className="text-xs text-muted">{p.specialty}</p>
+                          <p className="text-xs text-gold-dark">{p.instagram}</p>
                         </div>
                       </div>
                     </button>
@@ -288,7 +288,7 @@ export default function CitasPage() {
               {/* Step 3: Fecha */}
               {step === 3 && (
                 <div className="space-y-3">
-                  <p className="text-sm font-semibold text-white">Seleccione la fecha</p>
+                  <p className="text-sm font-semibold text-charcoal">Seleccione la fecha</p>
                   <div className="flex gap-2 overflow-x-auto hide-scrollbar pb-1">
                     {datesAvailable.map((d) => (
                       <button
@@ -298,7 +298,7 @@ export default function CitasPage() {
                           "shrink-0 rounded-2xl border px-4 py-3 text-center transition-all",
                           selectedDate === d.value
                             ? "gold-gradient text-white border-transparent shadow-sm"
-                            : "border-border bg-surface text-white hover:border-white/15"
+                            : "border-border bg-surface text-charcoal hover:border-stone-300"
                         )}
                       >
                         <p className="text-xs font-semibold">{d.label.split(" ")[0]}</p>
@@ -316,7 +316,7 @@ export default function CitasPage() {
               {/* Step 4: Hora */}
               {step === 4 && (
                 <div className="space-y-4">
-                  <p className="text-sm font-semibold text-white">Horarios disponibles · {selectedDate}</p>
+                  <p className="text-sm font-semibold text-charcoal">Horarios disponibles · {selectedDate}</p>
                   <div className="grid grid-cols-2 gap-2">
                     {slots.map((slot) => (
                       <button
@@ -326,7 +326,7 @@ export default function CitasPage() {
                           "rounded-xl border py-3.5 text-sm font-semibold transition-all",
                           selectedSlot === slot
                             ? "gold-gradient text-white border-transparent shadow-sm"
-                            : "border-border bg-surface text-white hover:border-white/15"
+                            : "border-border bg-surface text-charcoal hover:border-stone-300"
                         )}
                       >
                         {slot}
@@ -337,10 +337,10 @@ export default function CitasPage() {
                   {/* Summary */}
                   {selectedSlot && (
                     <div className="rounded-2xl border border-gold/20 bg-gold-subtle p-4 animate-fade-up">
-                      <p className="text-xs font-semibold uppercase tracking-wider text-gold mb-2">Resumen de su cita</p>
-                      <p className="text-sm font-medium text-white">{services.find(s => s.id === selectedService)?.name}</p>
-                      <p className="text-xs text-white/40">{professionals.find(p => p.id === selectedPro)?.name}</p>
-                      <p className="text-xs text-white/40">{selectedDate} · {selectedSlot} · Terracota</p>
+                      <p className="text-xs font-semibold uppercase tracking-wider text-gold-dark mb-2">Resumen de su cita</p>
+                      <p className="text-sm font-bold text-charcoal">{services.find(s => s.id === selectedService)?.name}</p>
+                      <p className="text-xs text-muted mt-0.5">{professionals.find(p => p.id === selectedPro)?.name}</p>
+                      <p className="text-xs text-muted">{selectedDate} · {selectedSlot} · Amara Studio</p>
                     </div>
                   )}
 

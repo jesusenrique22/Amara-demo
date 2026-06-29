@@ -1,11 +1,11 @@
 {
-  "name": "Terracota · Estética & Spa",
-  "short_name": "Terracota",
-  "description": "Portal del paciente · Estética avanzada y wellness en Maracaibo",
+  "name": "Amara Studio · Depilación Láser",
+  "short_name": "Amara",
+  "description": "Portal del paciente · Depilación láser y estética en Maracaibo",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#1a1a1b",
-  "theme_color": "#c2b280",
+  "background_color": "#121212",
+  "theme_color": "#E2DFD2",
   "orientation": "portrait",
   "icons": [
     {

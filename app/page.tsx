@@ -2,28 +2,32 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import {
   ArrowRight,
   BookOpen,
   Calendar,
   ChevronDown,
   Clock,
-  Flame,
-  Heart,
+  Hand,
   MapPin,
   MessageCircle,
+  Scissors,
   Shield,
   Sparkles,
-  Syringe,
-  Waves,
   Zap,
+  Star,
+  Palette,
+  Waves,
 } from "lucide-react";
-import { TerracotaLogo } from "@/components/brand/logo";
-import { experiencePillars, promotions, terracota as clinic } from "@/lib/clinics";
+import { AmaraLogo } from "@/components/brand/logo";
+import { experiencePillars, promotions, amara as clinic } from "@/lib/clinics";
 import { ThemeToggle } from "@/components/layout/theme-toggle";
 import { useTheme } from "@/lib/theme-context";
+import { GalleryCarousel } from "@/components/brand/gallery-carousel";
 
-const serviceIcons = [Sparkles, Waves, Syringe, Zap, Flame, Heart];
+// Service-specific icons: Láser, Cabello, Cejas/Pestañas, Uñas, Makeup, Piel
+const serviceIcons = [Zap, Scissors, Sparkles, Hand, Palette, Waves];
 
 function useReveal() {
   const ref = useRef<HTMLDivElement>(null);
@@ -77,10 +81,13 @@ export default function LandingPage() {
           navSolid ? "border-b border-border bg-background/95 backdrop-blur-md" : "bg-transparent"
         }`}
       >
-        <TerracotaLogo size="sm" variant={isDark ? "dark" : "light"} />
+        <AmaraLogo size="sm" variant={isDark ? "dark" : "light"} />
         <div className="flex items-center gap-3">
           <a href="#servicios" className="hidden text-[11px] font-medium uppercase tracking-widest text-muted transition-colors hover:text-gold md:block">
             Servicios
+          </a>
+          <a href="#galeria" className="hidden text-[11px] font-medium uppercase tracking-widest text-muted transition-colors hover:text-gold md:block">
+            Galería
           </a>
           <a href="#contacto" className="hidden text-[11px] font-medium uppercase tracking-widest text-muted transition-colors hover:text-gold md:block">
             Contacto
@@ -110,18 +117,16 @@ export default function LandingPage() {
 
           <Reveal delay={80}>
             <h1 className="mt-6 font-display text-[3rem] font-black leading-[0.92] tracking-tight text-charcoal sm:text-[3.5rem]">
-              Belleza y
+              Piel suave.
               <br />
-              <span className="italic text-gold">bienestar</span>
+              <span className="italic text-gold">Libre</span>
               <br />
-              en su máxima
-              <br />
-              expresión.
+              para siempre.
             </h1>
           </Reveal>
 
-          <Reveal delay={160}>
-            <p className="mt-5 max-w-[300px] text-sm leading-relaxed text-muted">
+          <Reveal delay={120}>
+            <p className="mt-5 max-w-xl text-sm leading-relaxed text-muted">
               {clinic.description}
             </p>
           </Reveal>
@@ -191,11 +196,30 @@ export default function LandingPage() {
         </div>
       </section>
 
+      {/* Galería de trabajos reales */}
+      <section id="galeria" className="py-16 overflow-hidden">
+        <Reveal>
+          <div className="px-5">
+            <p className="text-[10px] font-bold uppercase tracking-[0.3em] text-gold">Nuestros trabajos</p>
+            <h2 className="mt-2 font-display text-2xl font-black text-charcoal">
+              Resultados que
+              <br />
+              <span className="italic text-muted">hablan solos</span>
+            </h2>
+          </div>
+        </Reveal>
+
+        {/* Carousel Area */}
+        <Reveal delay={80} className="mt-8 px-5">
+          <GalleryCarousel />
+        </Reveal>
+      </section>
+
       {/* Experiencia */}
       <section className="landing-section-alt border-y px-5 py-16">
         <Reveal>
           <p className="text-[10px] font-bold uppercase tracking-[0.3em] text-gold">La experiencia</p>
-          <h2 className="mt-2 font-display text-2xl font-black text-charcoal">Por qué elegir Terracota</h2>
+          <h2 className="mt-2 font-display text-2xl font-black text-charcoal">Por qué elegir Amara Studio</h2>
         </Reveal>
         <div className="mt-8 space-y-4">
           {experiencePillars.map((p, i) => (
@@ -213,7 +237,7 @@ export default function LandingPage() {
       <section id="contacto" className="px-5 py-16">
         <Reveal>
           <p className="text-[10px] font-bold uppercase tracking-[0.3em] text-gold">Visítanos</p>
-          <h2 className="mt-2 font-display text-2xl font-black text-charcoal">Estamos en Camoruco</h2>
+          <h2 className="mt-2 font-display text-2xl font-black text-charcoal">Estamos en Plaza 75</h2>
         </Reveal>
 
         <div className="mt-8 space-y-3">
@@ -327,10 +351,10 @@ export default function LandingPage() {
 
       {/* Footer */}
       <footer className="border-t border-border px-5 pb-10 pt-10">
-        <TerracotaLogo size="sm" variant={isDark ? "dark" : "light"} />
+        <AmaraLogo size="sm" variant={isDark ? "dark" : "light"} />
         <div className="mt-6 grid grid-cols-2 gap-x-6 gap-y-2">
           <Link href="/login" className="text-xs text-muted transition-colors hover:text-gold">Portal Paciente</Link>
-          <Link href="/login?role=doctor" className="text-xs text-muted transition-colors hover:text-gold">Portal Médico</Link>
+          <Link href="/login?role=doctor" className="text-xs text-muted transition-colors hover:text-gold">Portal Especialista</Link>
           <a href="#contacto" className="text-xs text-muted transition-colors hover:text-gold">Contacto</a>
           <a href={`tel:${clinic.phone}`} className="text-xs text-muted transition-colors hover:text-gold">Llamar</a>
         </div>
@@ -338,7 +362,7 @@ export default function LandingPage() {
           <MapPin className="h-3 w-3" />
           {clinic.address} · {clinic.city}
         </p>
-        <p className="mt-2 text-[10px] text-muted/70">© 2026 Terracota · {clinic.city}</p>
+        <p className="mt-2 text-[10px] text-muted/70">© 2026 Amara Studio · {clinic.city}</p>
       </footer>
     </div>
   );

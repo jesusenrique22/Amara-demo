@@ -1,6 +1,6 @@
 "use client";
 
-import { Bell, Check, X, Flame } from "lucide-react";
+import { Bell, Check, X, Clock, Sparkles } from "lucide-react";
 import { PageHeader } from "@/components/layout/page-header";
 import { patient } from "@/lib/mock-data";
 import { usePatient } from "@/lib/patient-context";
@@ -22,18 +22,18 @@ export default function NutricionPage() {
   function handleStatus(id: string, status: "cumplida" | "no_cumplida") {
     setMealStatus(id, status);
     if (status === "cumplida") {
-      showToast("¡Comida registrada! 🥗", "success");
+      showToast("¡Paso de rutina completado! ✨", "success");
     }
   }
 
   return (
     <div className="animate-fade-up pb-6">
       <PageHeader
-        title="Plan del Día"
-        subtitle={`Viernes 27 Jun · ${patient.doctor}`}
+        title="Rutina de Belleza"
+        subtitle="Tu protocolo post-láser diario"
         action={
-          <button className="flex h-10 w-10 items-center justify-center rounded-full bg-botanical-subtle">
-            <Bell className="h-4 w-4 text-botanical" />
+          <button className="flex h-10 w-10 items-center justify-center rounded-full bg-gold-subtle">
+            <Bell className="h-4 w-4 text-gold-dark" />
           </button>
         }
       />
@@ -42,7 +42,7 @@ export default function NutricionPage() {
       <div className="mx-5 mb-5 grid grid-cols-2 gap-3">
         {/* Cumplimiento */}
         <div className="rounded-2xl border border-border bg-surface p-4 shadow-sm">
-          <p className="text-xs uppercase tracking-widest text-muted">Cumplimiento</p>
+          <p className="text-xs font-semibold uppercase tracking-widest text-muted">Cumplimiento</p>
           <p className="font-display text-3xl text-charcoal mt-1">
             {completedMealsCount}
             <span className="text-base text-muted">/{meals.length}</span>
@@ -51,7 +51,7 @@ export default function NutricionPage() {
           <div className="mt-3 flex items-center gap-2">
             <div className="relative h-10 w-10">
               <svg className="h-10 w-10 -rotate-90" viewBox="0 0 36 36">
-                <circle cx="18" cy="18" r="15" fill="none" stroke="#f3f0ec" strokeWidth="3" />
+                <circle cx="18" cy="18" r="15" fill="none" stroke="var(--border)" strokeWidth="3" />
                 <circle
                   cx="18" cy="18" r="15" fill="none"
                   stroke="url(#ring-grad)" strokeWidth="3"
@@ -60,8 +60,8 @@ export default function NutricionPage() {
                 />
                 <defs>
                   <linearGradient id="ring-grad" x1="0%" y1="0%" x2="100%" y2="0%">
-                    <stop offset="0%" stopColor="#a39382" />
-                    <stop offset="100%" stopColor="#c2b280" />
+                    <stop offset="0%" stopColor="var(--gold-dark)" />
+                    <stop offset="100%" stopColor="var(--gold)" />
                   </linearGradient>
                 </defs>
               </svg>
@@ -69,16 +69,16 @@ export default function NutricionPage() {
                 {pct}%
               </span>
             </div>
-            <span className="text-xs text-muted">del objetivo</span>
+            <span className="text-xs text-muted">rutina</span>
           </div>
         </div>
 
-        {/* Calorías */}
+        {/* Tiempo de Cuidado */}
         <div className="rounded-2xl border border-border bg-surface p-4 shadow-sm">
-          <p className="text-xs uppercase tracking-widest text-muted">Calorías</p>
+          <p className="text-xs font-semibold uppercase tracking-widest text-muted">Dedicación</p>
           <p className="font-display text-3xl text-charcoal mt-1">
             {doneKcal}
-            <span className="text-base text-muted">/{totalKcal}</span>
+            <span className="text-base text-muted">/{totalKcal} min</span>
           </p>
           <div className="mt-3">
             <div className="h-1.5 overflow-hidden rounded-full bg-stone-100">
@@ -88,14 +88,14 @@ export default function NutricionPage() {
               />
             </div>
             <div className="mt-1.5 flex items-center gap-1 text-xs text-muted">
-              <Flame className="h-3 w-3 text-orange-400" />
-              <span>{kcalPct}% consumidas</span>
+              <Clock className="h-3 w-3 text-gold-dark" />
+              <span>{kcalPct}% completado</span>
             </div>
           </div>
         </div>
       </div>
 
-      {/* Meal cards */}
+      {/* Routine Steps cards */}
       <div className="space-y-3 px-5">
         {meals.map((meal) => (
           <div
@@ -125,7 +125,7 @@ export default function NutricionPage() {
               <div className="flex-1 min-w-0">
                 <div className="flex items-center gap-2">
                   <p className="font-semibold text-charcoal text-sm">{meal.name}</p>
-                  <span className="text-[10px] text-muted">{meal.kcal} kcal</span>
+                  <span className="text-[10px] text-muted">{meal.kcal} min</span>
                 </div>
                 <p className="text-xs text-muted mt-0.5 leading-relaxed">{meal.description}</p>
 
@@ -136,13 +136,13 @@ export default function NutricionPage() {
                       onClick={() => handleStatus(meal.id, "cumplida")}
                       className="flex flex-1 items-center justify-center gap-1.5 rounded-xl py-2 text-xs font-semibold text-white transition-all botanical-gradient"
                     >
-                      <Check className="h-3.5 w-3.5" /> Cumplida
+                      <Check className="h-3.5 w-3.5" /> Completado
                     </button>
                     <button
                       onClick={() => handleStatus(meal.id, "no_cumplida")}
                       className="flex flex-1 items-center justify-center gap-1.5 rounded-xl py-2 text-xs font-semibold text-white bg-red-400 transition-all hover:bg-red-500"
                     >
-                      <X className="h-3.5 w-3.5" /> No cumplida
+                      <X className="h-3.5 w-3.5" /> Omitir
                     </button>
                   </div>
                 )}
@@ -163,7 +163,7 @@ export default function NutricionPage() {
       {/* Reminder */}
       <div className="mx-5 mt-5 rounded-2xl bg-gold-subtle border border-gold/15 px-4 py-3 text-center">
         <p className="text-xs text-muted">
-          🔔 Recordatorios push activos · Próxima: Almuerzo 13:00
+          🔔 Recordatorios push activos · Próximo: Protección Solar 10:30
         </p>
       </div>
     </div>

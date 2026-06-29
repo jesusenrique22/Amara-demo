@@ -7,105 +7,109 @@
 
 :root,
 [data-theme="dark"] {
-  /* Fondos — oscuro */
-  --background: #1a1a1b;
-  --background-dark: #0f0f10;
-  --surface: #222223;
-  --surface-muted: #2a2a2b;
-  --surface-dark: #181819;
-  --foreground: #f5f5f4;
-  --foreground-muted: rgba(245, 245, 244, 0.45);
-  --foreground-subtle: rgba(245, 245, 244, 0.28);
+  /* Fondos — oscuro (cálido carbón de Amara) */
+  --background: #302e2d;
+  --background-dark: #201f1e;
+  --surface: #3a3837;
+  --surface-muted: #444241;
+  --surface-dark: #282625;
+  --foreground: #f5f2e9;
+  --foreground-muted: rgba(245, 242, 233, 0.55);
+  --foreground-subtle: rgba(245, 242, 233, 0.35);
 
   /* Neutros */
-  --charcoal: #f5f5f4;
-  --charcoal-light: #e7e5e4;
-  --stone-900: #fafaf9;
-  --stone-700: #d6d3d1;
-  --stone-500: #a8a29e;
-  --stone-400: #8b8589;
-  --stone-300: #5c5854;
-  --stone-200: #3a3836;
-  --stone-100: #2a2928;
-  --muted: #8b8589;
+  --charcoal: #f5f2e9;
+  --charcoal-light: #e2dfd2;
+  --stone-900: #f5f2e9;
+  --stone-700: #c9bdaa;
+  --stone-500: #a0978c;
+  --stone-400: #887f75;
+  --stone-300: #55514f;
+  --stone-200: #3c3a39;
+  --stone-100: #302e2d;
+  --muted: #a0978c;
 
-  /* Arena — botones primarios (logo) */
-  --gold: #c2b280;
-  --gold-dark: #a39382;
-  --gold-light: rgba(194, 178, 128, 0.18);
-  --gold-subtle: rgba(194, 178, 128, 0.08);
+  /* Cobre estrella de Amara (Acento Primario) */
+  --gold: #865f44;
+  --gold-dark: #6e4c34;
+  --gold-light: rgba(134, 95, 68, 0.25);
+  --gold-subtle: rgba(134, 95, 68, 0.12);
 
-  /* Taupe — secundarios y bordes */
-  --terracotta: #c2b280;
-  --terracotta-dark: #a39382;
-  --terracotta-light: #d2b48c;
-  --terracotta-muted: rgba(194, 178, 128, 0.12);
-  --taupe: #8b8589;
-  --taupe-muted: rgba(139, 133, 137, 0.15);
+  /* Terracota/Taupe alternativo */
+  --terracotta: #865f44;
+  --terracotta-dark: #6e4c34;
+  --terracotta-light: #c9bdaa;
+  --terracotta-muted: rgba(134, 95, 68, 0.12);
+  --taupe: #c9bdaa;
+  --taupe-muted: rgba(201, 189, 170, 0.15);
 
   /* Blanco marca */
   --brand-white: #ffffff;
 
-  /* Verde Botánico */
-  --botanical: #5a9e6f;
-  --botanical-light: rgba(90,158,111,0.15);
-  --botanical-subtle: rgba(90,158,111,0.08);
+  /* Verde Botánico (detalles de éxito/bienestar) */
+  --botanical: #6a8d73;
+  --botanical-light: rgba(106,141,115,0.15);
+  --botanical-subtle: rgba(106,141,115,0.08);
 
   /* Semánticos */
-  --border: rgba(255,255,255,0.08);
-  --border-dark: rgba(255,255,255,0.12);
-  --success: #5a9e6f;
-  --danger: #c46b6b;
-  --warning: #d4a017;
+  --border: rgba(255,255,255,0.06);
+  --border-dark: rgba(255,255,255,0.1);
+  --success: #6a8d73;
+  --danger: #d97d7d;
+  --warning: #e5b02b;
 
   /* App Shell */
   --phone-width: 430px;
-  --shell-bg: #0f0f10;
+  --shell-bg: #201f1e;
 
   /* Sombras */
-  --shadow-sm: 0 1px 3px rgba(0,0,0,0.2);
-  --shadow-md: 0 4px 16px rgba(0,0,0,0.25);
-  --shadow-lg: 0 12px 40px rgba(0,0,0,0.35);
-  --shadow-gold: 0 8px 32px rgba(194, 178, 128, 0.22);
+  --shadow-sm: 0 1px 3px rgba(0,0,0,0.3);
+  --shadow-md: 0 4px 16px rgba(0,0,0,0.4);
+  --shadow-lg: 0 12px 40px rgba(0,0,0,0.5);
+  --shadow-gold: 0 8px 32px rgba(134, 95, 68, 0.15);
 }
 
 [data-theme="light"] {
-  --background: #faf8f5;
-  --background-dark: #f0ebe3;
+  /* Fondos — claro (hueso cálido premium) */
+  --background: #fbfaf8;
+  --background-dark: #f4f1e9;
   --surface: #ffffff;
-  --surface-muted: #f5f1ea;
-  --surface-dark: #ede8df;
-  --foreground: #1a1a1b;
-  --foreground-muted: rgba(26, 26, 27, 0.55);
-  --foreground-subtle: rgba(26, 26, 27, 0.35);
+  --surface-muted: #f6f4ed;
+  --surface-dark: #eae7df;
+  --foreground: #302e2d;
+  --foreground-muted: rgba(48, 46, 45, 0.65);
+  --foreground-subtle: rgba(48, 46, 45, 0.45);
 
-  --charcoal: #1a1a1b;
-  --charcoal-light: #2d2d2e;
-  --stone-900: #1a1a1b;
-  --stone-700: #44403c;
-  --stone-500: #78716c;
-  --stone-400: #a8a29e;
-  --stone-300: #d6d3d1;
-  --stone-200: #e7e5e4;
-  --stone-100: #f5f5f4;
-  --muted: #6b6560;
+  --charcoal: #302e2d;
+  --charcoal-light: #444241;
+  --stone-900: #302e2d;
+  --stone-700: #55514f;
+  --stone-500: #887f75;
+  --stone-400: #a0978c;
+  --stone-300: #c9bdaa;
+  --stone-200: #eae7df;
+  --stone-100: #f6f4ed;
+  --muted: #7a7065;
 
-  --gold-light: rgba(194, 178, 128, 0.22);
-  --gold-subtle: rgba(194, 178, 128, 0.12);
-  --terracotta-muted: rgba(194, 178, 128, 0.16);
-  --taupe-muted: rgba(139, 133, 137, 0.12);
+  /* Cobre estrella en modo claro */
+  --gold: #865f44;
+  --gold-dark: #6e4c34;
+  --gold-light: rgba(134, 95, 68, 0.18);
+  --gold-subtle: rgba(134, 95, 68, 0.08);
+  --terracotta-muted: rgba(134, 95, 68, 0.1);
+  --taupe-muted: rgba(201, 189, 170, 0.12);
 
-  --botanical-light: rgba(90,158,111,0.12);
-  --botanical-subtle: rgba(90,158,111,0.06);
+  --botanical-light: rgba(106,141,115,0.12);
+  --botanical-subtle: rgba(106,141,115,0.06);
 
-  --border: rgba(26, 26, 27, 0.08);
-  --border-dark: rgba(26, 26, 27, 0.14);
-  --shell-bg: #f0ebe3;
+  --border: rgba(48, 46, 45, 0.06);
+  --border-dark: rgba(48, 46, 45, 0.12);
+  --shell-bg: #f4f1e9;
 
-  --shadow-sm: 0 1px 3px rgba(26,26,27,0.06);
-  --shadow-md: 0 4px 16px rgba(26,26,27,0.08);
-  --shadow-lg: 0 12px 40px rgba(26,26,27,0.1);
-  --shadow-gold: 0 8px 24px rgba(194, 178, 128, 0.28);
+  --shadow-sm: 0 1px 3px rgba(48,46,45,0.04);
+  --shadow-md: 0 4px 16px rgba(48,46,45,0.06);
+  --shadow-lg: 0 12px 40px rgba(48,46,45,0.08);
+  --shadow-gold: 0 8px 24px rgba(134, 95, 68, 0.14);
 }
 
 /* ============================================================
@@ -187,24 +191,24 @@ body:has(.landing-page) {
 /* Landing — hero adaptativo */
 .landing-hero-bg {
   background:
-    radial-gradient(ellipse 80% 60% at 70% 10%, rgba(194,178,128,0.18) 0%, transparent 55%),
-    radial-gradient(ellipse 60% 50% at 10% 90%, rgba(163,147,130,0.1) 0%, transparent 50%),
-    linear-gradient(180deg, #1a1a1b 0%, #222223 50%, #1a1a1b 100%);
+    radial-gradient(ellipse 80% 60% at 70% 10%, rgba(134, 95, 68, 0.14) 0%, transparent 55%),
+    radial-gradient(ellipse 60% 50% at 10% 90%, rgba(134, 95, 68, 0.05) 0%, transparent 50%),
+    linear-gradient(180deg, #302e2d 0%, #3a3837 50%, #302e2d 100%);
 }
 
 [data-theme="light"] .landing-hero-bg {
   background:
-    radial-gradient(ellipse 90% 70% at 80% 0%, rgba(194,178,128,0.28) 0%, transparent 50%),
-    radial-gradient(ellipse 70% 60% at 0% 100%, rgba(210,180,140,0.2) 0%, transparent 45%),
-    linear-gradient(180deg, #faf8f5 0%, #f5f1ea 55%, #faf8f5 100%);
+    radial-gradient(ellipse 90% 70% at 80% 0%, rgba(134, 95, 68, 0.16) 0%, transparent 50%),
+    radial-gradient(ellipse 70% 60% at 0% 100%, rgba(134, 95, 68, 0.08) 0%, transparent 45%),
+    linear-gradient(180deg, #fbfaf8 0%, #f6f4ed 55%, #fbfaf8 100%);
 }
 
 .landing-hero-fade {
-  background: linear-gradient(to top, #1a1a1b, transparent);
+  background: linear-gradient(to top, #302e2d, transparent);
 }
 
 [data-theme="light"] .landing-hero-fade {
-  background: linear-gradient(to top, #faf8f5, transparent);
+  background: linear-gradient(to top, #fbfaf8, transparent);
 }
 
 /* Ornamento hero — anillos del logo, sin letras */
@@ -266,18 +270,18 @@ body:has(.landing-page) {
 }
 
 .landing-section-alt {
-  background: #0d0d0d;
-  border-color: rgba(255, 255, 255, 0.06);
+  background: #2b2928;
+  border-color: rgba(255, 255, 255, 0.04);
 }
 
 [data-theme="light"] .landing-section-alt {
-  background: #f5f1ea;
-  border-color: rgba(26, 26, 27, 0.08);
+  background: #f6f4ed;
+  border-color: rgba(48, 46, 45, 0.06);
 }
 
 /* Botón inverso sobre gradiente arena — legible en ambos temas */
 .landing-inverse-btn {
-  background: #1a1a1b;
+  background: #121212;
   color: #ffffff;
   transition: opacity 0.2s ease, transform 0.15s ease;
 }
@@ -292,15 +296,15 @@ body:has(.landing-page) {
 
 [data-theme="dark"] .landing-inverse-btn {
   background: #ffffff;
-  color: #1a1a1b;
+  color: #121212;
 }
 
 .landing-inverse-btn .landing-inverse-btn-icon {
-  color: #c2b280;
+  color: var(--gold-dark);
 }
 
 [data-theme="dark"] .landing-inverse-btn .landing-inverse-btn-icon {
-  color: #a39382;
+  color: var(--gold-dark);
 }
 
 /* ============================================================
@@ -351,9 +355,9 @@ body:has(.landing-page) {
 .hero-gradient {
   background: linear-gradient(
     160deg,
-    rgba(26,26,26,0.92) 0%,
-    rgba(30,30,30,0.78) 50%,
-    rgba(42,38,34,0.65) 100%
+    rgba(48,46,45,0.92) 0%,
+    rgba(58,56,55,0.78) 50%,
+    rgba(134,95,68,0.2) 100%
   );
 }
 
@@ -361,8 +365,8 @@ body:has(.landing-page) {
   background: linear-gradient(
     to bottom,
     transparent 0%,
-    rgba(26,26,26,0.3) 60%,
-    rgba(26,26,26,0.85) 100%
+    rgba(48,46,45,0.3) 60%,
+    rgba(48,46,45,0.85) 100%
   );
 }
 

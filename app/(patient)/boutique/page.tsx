@@ -5,16 +5,30 @@ import Image from "next/image";
 import {
   CheckCircle2,
   Minus,
+  Package,
   Plus,
   ShoppingCart,
   Sparkles,
-  Star,
   X,
+  Zap,
 } from "lucide-react";
 import { PageHeader } from "@/components/layout/page-header";
 import { orders, products } from "@/lib/mock-data";
 import { cn, formatCurrency } from "@/lib/utils";
 import { usePatient } from "@/lib/patient-context";
+
+/* ── Category icons & colors ── */
+const CATEGORY_META: Record<string, { emoji: string; color: string }> = {
+  "Post-Láser":      { emoji: "❄️", color: "bg-blue-50 text-blue-600" },
+  "Protección":      { emoji: "☀️", color: "bg-amber-50 text-amber-600" },
+  "Skincare":        { emoji: "✨", color: "bg-rose-50 text-rose-500" },
+  "Hair Care":       { emoji: "💇‍♀️", color: "bg-purple-50 text-purple-500" },
+  "Paquetes Láser":  { emoji: "⚡", color: "bg-gold-subtle text-gold-dark" },
+  "Paquetes Belleza":{ emoji: "💅", color: "bg-pink-50 text-pink-500" },
+};
+
+const ALL_CATS = ["Todos", "Post-Láser", "Protección", "Skincare", "Hair Care", "Paquetes Láser", "Paquetes Belleza"] as const;
+type CatFilter = typeof ALL_CATS[number];
 
 /* ── Payment modal ── */
 function PaymentModal({
@@ -44,7 +58,9 @@ function PaymentModal({
             <X className="h-4 w-4 text-muted" />
           </button>
         </div>
-        <p className="mb-4 text-sm text-muted">Total a pagar: <span className="font-bold text-charcoal">{formatCurrency(total)}</span></p>
+        <p className="mb-4 text-sm text-muted">
+          Total: <span className="font-bold text-charcoal">{formatCurrency(total)}</span>
+        </p>
 
         <div className="space-y-2 mb-5">
           {methods.map((m) => (
@@ -53,24 +69,23 @@ function PaymentModal({
               onClick={() => setMethod(m.id)}
               className={cn(
                 "flex w-full items-center justify-between rounded-2xl border p-4 text-left transition-all",
-                method === m.id ? "border-[#c2b280] bg-[rgba(194,178,128,0.08)]" : "border-stone-200 bg-stone-50"
+                method === m.id ? "border-gold bg-gold-subtle" : "border-stone-200 bg-stone-50"
               )}
             >
               <div>
                 <p className="font-semibold text-sm text-charcoal">{m.label}</p>
                 <p className="text-xs text-muted">{m.sub}</p>
               </div>
-              {method === m.id && <CheckCircle2 className="h-5 w-5 text-[#c2b280]" />}
+              {method === m.id && <CheckCircle2 className="h-5 w-5 text-gold" />}
             </button>
           ))}
         </div>
 
         <button
           onClick={onConfirm}
-          className="w-full rounded-2xl py-4 text-sm font-bold text-black transition-all active:scale-[0.98]"
-          style={{ background: "linear-gradient(135deg, #a39382, #c2b280)" }}
+          className="w-full rounded-2xl py-4 text-sm font-bold text-white transition-all active:scale-[0.98] gold-gradient"
         >
-          Confirmar pedido · {formatCurrency(total)}
+          Confirmar · {formatCurrency(total)}
         </button>
       </div>
     </div>
@@ -81,7 +96,7 @@ function PaymentModal({
 export default function BoutiquePage() {
   const { cart, updateCart, cartCount, clearCart, showToast } = usePatient();
   const [showPayment, setShowPayment] = useState(false);
-  const [filter, setFilter] = useState<"Todos" | "Dermatología" | "Suplementos">("Todos");
+  const [filter, setFilter] = useState<CatFilter>("Todos");
 
   const cartItems = Object.entries(cart).filter(([, qty]) => qty > 0);
   const cartTotal = cartItems.reduce((acc, [id, qty]) => {
@@ -95,28 +110,28 @@ export default function BoutiquePage() {
   function handleAdd(id: string) {
     updateCart(id, 1);
     const p = products.find((p) => p.id === id);
-    showToast(`${p?.name} añadido 🛒`, "success");
+    showToast(`${p?.name} añadido ✨`, "success");
   }
 
   function handleConfirmPayment() {
     setShowPayment(false);
     clearCart();
-    showToast("¡Pedido confirmado! Recibirás confirmación por WhatsApp 🎉", "success");
+    showToast("¡Pedido confirmado! Te contactamos por WhatsApp 🎉", "success");
   }
 
   return (
     <div className="animate-fade-up pb-6">
       <PageHeader
-        title="Boutique"
-        subtitle="Productos clínicamente recomendados"
+        title="Tienda Amara"
+        subtitle="Productos y paquetes de tratamiento"
         action={
           <button
             onClick={() => cartItems.length > 0 && setShowPayment(true)}
-            className="relative flex h-10 w-10 items-center justify-center rounded-full bg-stone-100 transition-colors hover:bg-stone-200"
+            className="relative flex h-10 w-10 items-center justify-center rounded-full bg-gold-subtle transition-colors hover:bg-gold/20"
           >
-            <ShoppingCart className="h-5 w-5 text-charcoal" />
+            <ShoppingCart className="h-5 w-5 text-gold-dark" />
             {cartCount > 0 && (
-              <span className="absolute -right-1 -top-1 flex h-5 w-5 items-center justify-center rounded-full bg-[#c2b280] text-[9px] font-bold text-white animate-bounce-in">
+              <span className="absolute -right-1 -top-1 flex h-5 w-5 items-center justify-center rounded-full bg-gold text-[9px] font-bold text-white shadow-sm animate-bounce-in">
                 {cartCount}
               </span>
             )}
@@ -126,10 +141,10 @@ export default function BoutiquePage() {
 
       {/* ── Cart Summary ── */}
       {cartItems.length > 0 && (
-        <div className="mx-4 mb-4 overflow-hidden rounded-2xl border border-[#c2b280]/25 bg-[rgba(194,178,128,0.08)] animate-slide-right">
-          <div className="flex items-center justify-between border-b border-[#c2b280]/15 px-4 py-3">
+        <div className="mx-4 mb-4 overflow-hidden rounded-2xl border border-gold/25 bg-gold-subtle animate-slide-right">
+          <div className="flex items-center justify-between border-b border-gold/15 px-4 py-3">
             <div className="flex items-center gap-2">
-              <ShoppingCart className="h-4 w-4 text-[#c2b280]" />
+              <ShoppingCart className="h-4 w-4 text-gold-dark" />
               <p className="text-sm font-bold text-charcoal">
                 {cartCount} {cartCount === 1 ? "producto" : "productos"} · {formatCurrency(cartTotal)}
               </p>
@@ -138,33 +153,26 @@ export default function BoutiquePage() {
               <X className="h-4 w-4" />
             </button>
           </div>
-          {/* Cart items list */}
           <div className="px-4 py-2">
             {cartItems.map(([id, qty]) => {
               const product = products.find((p) => p.id === id)!;
               return (
-                <div key={id} className="flex items-center justify-between py-2 border-b border-[#c2b280]/10 last:border-0">
-                  <div className="flex items-center gap-2.5 min-w-0">
-                    <div className="relative h-10 w-10 shrink-0 overflow-hidden rounded-lg bg-white">
-                      <Image src={product.image} alt={product.name} fill className="object-cover" />
-                    </div>
-                    <div className="min-w-0">
-                      <p className="truncate text-xs font-semibold text-charcoal">{product.name}</p>
-                      <p className="text-[10px] text-muted">{formatCurrency(product.price)} c/u</p>
-                    </div>
+                <div key={id} className="flex items-center justify-between py-2 border-b border-gold/10 last:border-0">
+                  <div className="min-w-0">
+                    <p className="truncate text-xs font-semibold text-charcoal">{product.name}</p>
+                    <p className="text-[10px] text-muted">{formatCurrency(product.price)} c/u</p>
                   </div>
                   <div className="flex items-center gap-1.5 shrink-0 ml-2">
                     <button
                       onClick={() => updateCart(id, -1)}
-                      className="flex h-6 w-6 items-center justify-center rounded-full bg-white border border-stone-200 text-charcoal"
+                      className="flex h-6 w-6 items-center justify-center rounded-full bg-white border border-border shadow-sm"
                     >
                       <Minus className="h-3 w-3" />
                     </button>
                     <span className="w-5 text-center text-sm font-bold text-charcoal">{qty}</span>
                     <button
                       onClick={() => updateCart(id, 1)}
-                      className="flex h-6 w-6 items-center justify-center rounded-full text-white"
-                      style={{ background: "linear-gradient(135deg, #a39382, #c2b280)" }}
+                      className="flex h-6 w-6 items-center justify-center rounded-full gold-gradient text-white shadow-sm"
                     >
                       <Plus className="h-3 w-3" />
                     </button>
@@ -176,8 +184,7 @@ export default function BoutiquePage() {
           <div className="px-4 pb-3 pt-1">
             <button
               onClick={() => setShowPayment(true)}
-              className="w-full rounded-xl py-3 text-sm font-bold text-black transition-all active:scale-[0.98]"
-              style={{ background: "linear-gradient(135deg, #a39382, #c2b280)" }}
+              className="w-full rounded-xl py-3 text-sm font-bold text-white transition-all active:scale-[0.98] gold-gradient"
             >
               Proceder al pago · {formatCurrency(cartTotal)}
             </button>
@@ -185,32 +192,33 @@ export default function BoutiquePage() {
         </div>
       )}
 
-      {/* ── Doctor Recommended Banner ── */}
-      <div className="mx-4 mb-4 flex items-center gap-3 rounded-2xl bg-[#1a1a1a] px-4 py-3.5">
-        <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#c2b280]/20">
-          <Sparkles className="h-4 w-4 text-[#c2b280]" />
-        </div>
-        <div>
-          <p className="text-xs font-bold text-white">Recomendados por su médico</p>
-          <p className="text-[10px] text-white/50">Seleccionados para tu tratamiento actual</p>
+      {/* ── Hero banner ── */}
+      <div className="mx-4 mb-5 overflow-hidden rounded-2xl border border-gold/20 bg-[#121212] px-4 py-4">
+        <div className="flex items-center gap-3">
+          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gold/20">
+            <Zap className="h-5 w-5 text-gold" />
+          </div>
+          <div>
+            <p className="text-sm font-bold text-white">Recomendado por tu especialista</p>
+            <p className="text-[11px] text-white/50">Post-láser · Paquetes · Cuidado de belleza</p>
+          </div>
         </div>
       </div>
 
       {/* ── Category filter ── */}
       <div className="mb-4 flex gap-2 overflow-x-auto hide-scrollbar px-4">
-        {(["Todos", "Dermatología", "Suplementos"] as const).map((f) => (
+        {ALL_CATS.map((f) => (
           <button
             key={f}
             onClick={() => setFilter(f)}
             className={cn(
-              "shrink-0 rounded-full px-4 py-2 text-xs font-semibold transition-all",
+              "shrink-0 rounded-full px-3 py-1.5 text-xs font-semibold transition-all whitespace-nowrap",
               filter === f
-                ? "text-black"
+                ? "gold-gradient text-white shadow-sm"
                 : "bg-stone-100 text-muted hover:bg-stone-200"
             )}
-            style={filter === f ? { background: "linear-gradient(135deg, #a39382, #c2b280)" } : {}}
           >
-            {f}
+            {CATEGORY_META[f]?.emoji ?? "🌟"} {f}
           </button>
         ))}
       </div>
@@ -219,47 +227,55 @@ export default function BoutiquePage() {
       <div className="grid grid-cols-2 gap-3 px-4">
         {filteredProducts.map((product) => {
           const qty = cart[product.id] ?? 0;
+          const meta = CATEGORY_META[product.category] ?? { emoji: "✨", color: "bg-stone-50 text-muted" };
           return (
             <div
               key={product.id}
-              className="overflow-hidden rounded-2xl border border-border bg-white shadow-sm"
+              className="overflow-hidden rounded-2xl border border-border bg-white shadow-sm hover:border-gold/30 transition-all"
             >
-              {/* Product image */}
-              <div className="relative h-36 w-full bg-stone-50">
+              {/* Product visual — Premium generated image */}
+              <div className="relative h-28 w-full bg-stone-50 overflow-hidden">
                 <Image
                   src={product.image}
                   alt={product.name}
                   fill
+                  sizes="(max-width: 430px) 50vw"
                   className="object-cover"
                 />
                 {product.recommended && (
-                  <span className="absolute left-2 top-2 rounded-full bg-[#c2b280] px-2 py-0.5 text-[9px] font-bold uppercase text-white">
-                    ⭐ Top
+                  <span className="absolute left-2 top-2 rounded-full bg-gold px-2 py-0.5 text-[8px] font-bold uppercase text-white shadow-sm z-10">
+                    ⭐ Recom.
                   </span>
                 )}
               </div>
+
               {/* Product info */}
               <div className="p-3">
-                <p className="text-[10px] uppercase tracking-wide text-muted">{product.brand}</p>
-                <p className="mt-0.5 text-sm font-bold leading-tight text-charcoal">{product.name}</p>
-                <p className="text-[10px] text-muted">{product.category}</p>
+                <span className={cn("inline-flex rounded-full px-2 py-0.5 text-[9px] font-bold uppercase tracking-wide", meta.color)}>
+                  {product.category}
+                </span>
+                <p className="mt-1.5 text-xs font-bold leading-tight text-charcoal line-clamp-2">
+                  {product.name}
+                </p>
                 <div className="mt-2 flex items-center justify-between">
-                  <p className="font-display text-lg font-bold text-charcoal">{formatCurrency(product.price)}</p>
+                  <p className="font-display text-base font-black text-gold-dark">
+                    {formatCurrency(product.price)}
+                  </p>
                 </div>
+
                 {/* Add/qty controls */}
                 {qty > 0 ? (
-                  <div className="mt-2 flex items-center justify-between rounded-xl border border-stone-100 bg-stone-50 px-2 py-1.5">
+                  <div className="mt-2 flex items-center justify-between rounded-xl border border-border bg-stone-50 px-2 py-1.5">
                     <button
                       onClick={() => updateCart(product.id, -1)}
-                      className="flex h-7 w-7 items-center justify-center rounded-lg bg-white border border-stone-200 shadow-sm"
+                      className="flex h-7 w-7 items-center justify-center rounded-lg bg-white border border-border shadow-sm"
                     >
                       <Minus className="h-3.5 w-3.5 text-charcoal" />
                     </button>
-                    <span className="text-sm font-bold text-charcoal">{qty} en carrito</span>
+                    <span className="text-xs font-bold text-charcoal">{qty} en carrito</span>
                     <button
                       onClick={() => updateCart(product.id, 1)}
-                      className="flex h-7 w-7 items-center justify-center rounded-lg text-white shadow-sm"
-                      style={{ background: "linear-gradient(135deg, #a39382, #c2b280)" }}
+                      className="flex h-7 w-7 items-center justify-center rounded-lg gold-gradient text-white shadow-sm"
                     >
                       <Plus className="h-3.5 w-3.5" />
                     </button>
@@ -267,10 +283,9 @@ export default function BoutiquePage() {
                 ) : (
                   <button
                     onClick={() => handleAdd(product.id)}
-                    className="mt-2 w-full rounded-xl py-2.5 text-xs font-bold text-black transition-all active:scale-[0.98]"
-                    style={{ background: "linear-gradient(135deg, #a39382, #c2b280)" }}
+                    className="mt-2 w-full rounded-xl py-2 text-xs font-bold text-white transition-all active:scale-[0.98] gold-gradient"
                   >
-                    Agregar al carrito
+                    Agregar
                   </button>
                 )}
               </div>
@@ -290,8 +305,8 @@ export default function BoutiquePage() {
               key={order.id}
               className="flex items-center gap-3 rounded-2xl border border-border bg-white px-4 py-3 shadow-sm"
             >
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-stone-50">
-                <CheckCircle2 className="h-5 w-5 text-[#4a7c59]" />
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-botanical-subtle">
+                <Package className="h-5 w-5 text-botanical" />
               </div>
               <div className="flex-1 min-w-0">
                 <p className="font-bold text-sm text-charcoal">{formatCurrency(order.total)}</p>
@@ -299,7 +314,7 @@ export default function BoutiquePage() {
               </div>
               <button
                 onClick={() => showToast("Re-compra agregada al carrito 🛒", "info")}
-                className="shrink-0 rounded-full border border-[#c2b280]/30 px-3 py-1.5 text-[10px] font-bold text-[#a39382] transition-colors hover:bg-[rgba(194,178,128,0.08)]"
+                className="shrink-0 rounded-full border border-gold/30 px-3 py-1.5 text-[10px] font-bold text-gold-dark transition-colors hover:bg-gold-subtle"
               >
                 Repetir
               </button>
