@@ -15,7 +15,7 @@ import { PageHeader } from "@/components/layout/page-header";
 import { Button } from "@/components/ui/button";
 import { professionals, services } from "@/lib/mock-data";
 import type { Appointment } from "@/lib/mock-data";
-import { getClinicLocationLabel, amara as terracota } from "@/lib/clinics";
+import { getClinicLocationLabel, luma as terracota } from "@/lib/clinics";
 import { cn } from "@/lib/utils";
 import { usePatient } from "@/lib/patient-context";
 
@@ -340,7 +340,7 @@ export default function CitasPage() {
                       <p className="text-xs font-semibold uppercase tracking-wider text-gold-dark mb-2">Resumen de su cita</p>
                       <p className="text-sm font-bold text-charcoal">{services.find(s => s.id === selectedService)?.name}</p>
                       <p className="text-xs text-muted mt-0.5">{professionals.find(p => p.id === selectedPro)?.name}</p>
-                      <p className="text-xs text-muted">{selectedDate} · {selectedSlot} · Amara Studio</p>
+                      <p className="text-xs text-muted">{selectedDate} · {selectedSlot} · Luma Studio</p>
                     </div>
                   )}
 

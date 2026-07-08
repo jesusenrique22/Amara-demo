@@ -1,5 +1,5 @@
 /* ====================================================
-   AMARA STUDIO — Menú de Servicios (brochure)
+   LUMA STUDIO — Menú de Servicios (brochure)
    ==================================================== */
 
 export interface MenuItem {

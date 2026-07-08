@@ -14,7 +14,7 @@ const sizes = {
   xl: { textName: 30, textSub: 11, gap: 4 },
 };
 
-export function AmaraLogo({
+export function LumaLogo({
   size = "md",
   className,
   variant = "dark",
@@ -40,7 +40,7 @@ export function AmaraLogo({
           display: "block",
         }}
       >
-        AMARA
+        LUMA
       </span>
       <span
         style={{
@@ -61,6 +61,7 @@ export function AmaraLogo({
   );
 }
 
-export const TerracotaLogo = AmaraLogo;
-export const GroupLogo = AmaraLogo;
-export default AmaraLogo;
+export const AmaraLogo = LumaLogo;
+export const TerracotaLogo = LumaLogo;
+export const GroupLogo = LumaLogo;
+export default LumaLogo;

@@ -5,17 +5,17 @@ import Link from "next/link";
 import Image from "next/image";
 import { useRouter, useSearchParams } from "next/navigation";
 import { ArrowLeft, ArrowRight, Eye, EyeOff, Lock, ShieldCheck, Sparkles } from "lucide-react";
-import { AmaraLogo } from "@/components/brand/logo";
+import { LumaLogo } from "@/components/brand/logo";
 import { ThemeToggle } from "@/components/layout/theme-toggle";
-import { amara as clinic } from "@/lib/clinics";
+import { luma as clinic } from "@/lib/clinics";
 import { aestheticDoctor } from "@/lib/mock-data";
 import { useTheme } from "@/lib/theme-context";
 
 type Role = "patient" | "doctor";
 
 const DEMO_CREDENTIALS = {
-  patient: { email: "maria.gonzalez@amara.studio", password: "amara2026" },
-  doctor:  { email: aestheticDoctor.email, password: "amara2026" },
+  patient: { email: "maria.gonzalez@luma.studio", password: "luma2026" },
+  doctor:  { email: aestheticDoctor.email, password: "luma2026" },
 };
 
 function LoginForm() {
@@ -27,14 +27,14 @@ function LoginForm() {
 
   const [role, setRole] = useState<Role>(roleParam === "doctor" ? "doctor" : "patient");
   const [email, setEmail] = useState(DEMO_CREDENTIALS.patient.email);
-  const [password, setPassword] = useState("amara2026");
+  const [password, setPassword] = useState("luma2026");
   const [showPassword, setShowPassword] = useState(false);
   const [loading, setLoading] = useState(false);
 
   function switchRole(r: Role) {
     setRole(r);
     setEmail(DEMO_CREDENTIALS[r].email);
-    setPassword("amara2026");
+    setPassword("luma2026");
   }
 
   async function handleLogin(e: React.FormEvent) {
@@ -53,7 +53,7 @@ function LoginForm() {
         <div className="absolute inset-0">
           <Image
             src="/gallery-makeup2.png"
-            alt="Amara Studio Editorial"
+            alt="Luma Studio Editorial"
             fill
             className="object-cover object-center filter brightness-[0.65]"
             priority
@@ -92,7 +92,7 @@ function LoginForm() {
 
         {/* Footer text */}
         <div className="relative z-10 text-[10px] text-white/40 tracking-wider">
-          © 2026 AMARA STUDIO · CC PLAZA 75
+          © 2026 LUMA STUDIO · CC PLAZA 75
         </div>
       </div>
 
@@ -121,7 +121,7 @@ function LoginForm() {
               
               <div className="mb-6 text-center">
                 <div className="mb-5 flex justify-center">
-                  <AmaraLogo size="md" variant={isDark ? "dark" : "light"} />
+                  <LumaLogo size="md" variant={isDark ? "dark" : "light"} />
                 </div>
                 <h1 className="font-display text-2xl font-black text-charcoal">
                   Portal Privado
@@ -161,7 +161,7 @@ function LoginForm() {
                   </p>
                 </div>
                 <p className="text-xs font-mono text-charcoal truncate">{DEMO_CREDENTIALS[role].email}</p>
-                <p className="mt-0.5 text-[10px] text-muted font-mono">Clave: amara2026</p>
+                <p className="mt-0.5 text-[10px] text-muted font-mono">Clave: luma2026</p>
               </div>
 
               {/* Form fields */}

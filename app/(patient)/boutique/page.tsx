@@ -122,7 +122,7 @@ export default function BoutiquePage() {
   return (
     <div className="animate-fade-up pb-6">
       <PageHeader
-        title="Tienda Amara"
+        title="Tienda Luma"
         subtitle="Productos y paquetes de tratamiento"
         action={
           <button

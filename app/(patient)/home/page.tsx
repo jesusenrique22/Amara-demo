@@ -75,7 +75,7 @@ export default function HomePage() {
             <span className="italic font-normal text-gold">.</span>
           </h1>
           <p className="mt-0.5 text-xs text-muted">
-            Bienvenida a tu espacio en <span className="font-semibold text-gold-dark">Amara Studio</span>
+            Bienvenida a tu espacio en <span className="font-semibold text-gold-dark">Luma Studio</span>
           </p>
         </div>
         <div className="relative flex h-10 w-10 items-center justify-center rounded-full bg-gold-subtle">
@@ -273,7 +273,7 @@ export default function HomePage() {
       {/* Footer message */}
       <div className="rounded-[2rem] bg-gold-subtle border border-gold/15 px-4 py-3.5 text-center">
         <p className="text-[10px] text-muted">
-          Piel suave y libre de vello · <span className="font-semibold text-gold-dark">Amara Studio</span> CC Plaza 75
+          Piel suave y libre de vello · <span className="font-semibold text-gold-dark">Luma Studio</span> CC Plaza 75
         </p>
       </div>
     </div>

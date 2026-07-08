@@ -141,7 +141,7 @@ export function PatientProvider({ children }: { children: ReactNode }) {
   const [upcomingAppointments, setUpcomingAppointments] = useState<Appointment[]>(() => {
     if (typeof window === "undefined") return initialAppointments.upcoming;
     try {
-      const stored = localStorage.getItem("amara_appointments");
+      const stored = localStorage.getItem("luma_appointments");
       return stored ? JSON.parse(stored) : initialAppointments.upcoming;
     } catch {
       return initialAppointments.upcoming;
@@ -151,7 +151,7 @@ export function PatientProvider({ children }: { children: ReactNode }) {
 
   // Keep localStorage in sync
   useEffect(() => {
-    localStorage.setItem("amara_appointments", JSON.stringify(upcomingAppointments));
+    localStorage.setItem("luma_appointments", JSON.stringify(upcomingAppointments));
   }, [upcomingAppointments]);
 
   // Nutrición
@@ -178,9 +178,9 @@ export function PatientProvider({ children }: { children: ReactNode }) {
   const addAppointment = useCallback((apt: Appointment) => {
     setUpcomingAppointments((prev) => {
       const next = [apt, ...prev];
-      localStorage.setItem("amara_appointments", JSON.stringify(next));
+      localStorage.setItem("luma_appointments", JSON.stringify(next));
       // Dispatch a custom event so the doctor portal can refresh
-      window.dispatchEvent(new Event("amara_appointments_changed"));
+      window.dispatchEvent(new Event("luma_appointments_changed"));
       return next;
     });
   }, []);
@@ -188,8 +188,8 @@ export function PatientProvider({ children }: { children: ReactNode }) {
   const cancelAppointment = useCallback((id: string) => {
     setUpcomingAppointments((prev) => {
       const next = prev.filter((a) => a.id !== id);
-      localStorage.setItem("amara_appointments", JSON.stringify(next));
-      window.dispatchEvent(new Event("amara_appointments_changed"));
+      localStorage.setItem("luma_appointments", JSON.stringify(next));
+      window.dispatchEvent(new Event("luma_appointments_changed"));
       return next;
     });
   }, []);

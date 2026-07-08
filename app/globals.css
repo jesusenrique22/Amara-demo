@@ -7,7 +7,7 @@
 
 :root,
 [data-theme="dark"] {
-  /* Fondos — oscuro (cálido carbón de Amara) */
+  /* Fondos — oscuro (cálido carbón) */
   --background: #302e2d;
   --background-dark: #201f1e;
   --surface: #3a3837;
@@ -29,7 +29,7 @@
   --stone-100: #302e2d;
   --muted: #a0978c;
 
-  /* Cobre estrella de Amara (Acento Primario) */
+  /* Cobre estrella (Acento Primario) */
   --gold: #865f44;
   --gold-dark: #6e4c34;
   --gold-light: rgba(134, 95, 68, 0.25);

@@ -1,5 +1,5 @@
 /* ====================================================
-   AMARA STUDIO — Mock Data & Types
+   LUMA STUDIO — Mock Data & Types
    ==================================================== */
 
 import { getClinicLocationLabel } from "@/lib/clinics";
@@ -21,7 +21,7 @@ export interface Appointment {
   status: AppointmentStatus;
 }
 
-/* ---------- Staff (Amara Studio) ---------- */
+/* ---------- Staff (Luma Studio) ---------- */
 
 export const stylistProfessional = {
   name: "Lic. Valeria Alarcón",
@@ -31,7 +31,7 @@ export const stylistProfessional = {
 export const aestheticDoctor = {
   name: "Dra. Carolina Rivas",
   initials: "CR",
-  email: "dra.rivas@amara.studio",
+  email: "dra.rivas@luma.studio",
   specialty: "Especialista en Láser & Piel",
   instagram: "@dra.carolinarivas.laser",
 };
@@ -41,9 +41,9 @@ export const aestheticDoctor = {
 export const patient = {
   name: "María González",
   initials: "MG",
-  email: "maria.gonzalez@amara.studio",
+  email: "maria.gonzalez@luma.studio",
   doctor: aestheticDoctor.name,
-  primaryClinicId: "amara",
+  primaryClinicId: "luma",
   memberSince: "Mar 2024",
   age: 34,
   phone: "+58 412 555-0198",
@@ -68,8 +68,8 @@ export const upcomingAppointment: Appointment = {
   date: "28 Jun 2026",
   time: "10:30 AM",
   type: "presencial",
-  clinicId: "amara",
-  location: "Cabina 1 · Amara Studio",
+  clinicId: "luma",
+  location: "Cabina 1 · Luma Studio",
   status: "confirmada",
 };
 
@@ -83,8 +83,8 @@ export const appointments = {
       date: "15 Jul 2026",
       time: "4:00 PM",
       type: "presencial" as AppointmentType,
-      clinicId: "amara",
-      location: getClinicLocationLabel("amara"),
+      clinicId: "luma",
+      location: getClinicLocationLabel("luma"),
       status: "pendiente" as AppointmentStatus,
     },
   ] as Appointment[],
@@ -131,9 +131,9 @@ export const services = [
 ];
 
 export const professionals = [
-  { id: "p1", name: aestheticDoctor.name, specialty: aestheticDoctor.specialty, instagram: aestheticDoctor.instagram, clinicIds: ["amara"] },
-  { id: "p2", name: stylistProfessional.name, specialty: "Estilismo & Makeup", instagram: stylistProfessional.instagram, clinicIds: ["amara"] },
-  { id: "p3", name: "Lic. Ana Torres", specialty: "Brows & Nails Expert", instagram: "@anatorres.nails", clinicIds: ["amara"] },
+  { id: "p1", name: aestheticDoctor.name, specialty: aestheticDoctor.specialty, instagram: aestheticDoctor.instagram, clinicIds: ["luma"] },
+  { id: "p2", name: stylistProfessional.name, specialty: "Estilismo & Makeup", instagram: stylistProfessional.instagram, clinicIds: ["luma"] },
+  { id: "p3", name: "Lic. Ana Torres", specialty: "Brows & Nails Expert", instagram: "@anatorres.nails", clinicIds: ["luma"] },
 ];
 
 /* ---------- Laser Progress Evolution Metrics ---------- */
@@ -175,13 +175,13 @@ export const dailyMeals = [
 /* ---------- Chat Channels ---------- */
 
 export const chatChannels = [
-  { id: "concierge", name: "Amara Concierge", subtitle: "Atención y Citas", lastMessage: "Su cita del 28 Jun está confirmada ✓", time: "09:15", unread: 0 },
+  { id: "concierge", name: "Luma Concierge", subtitle: "Atención y Citas", lastMessage: "Su cita del 28 Jun está confirmada ✓", time: "09:15", unread: 0 },
   { id: "medical", name: "Especialista de Piel", subtitle: aestheticDoctor.name, lastMessage: "Recuerde aplicar protector solar c/4 horas", time: "Ayer", unread: 2 },
 ];
 
 export const chatMessages: Record<string, { id: string; from: "user" | "agent" | "doctor"; text: string; time: string }[]> = {
   concierge: [
-    { id: "c1", from: "agent", text: "Buenos días, María. ¿En qué podemos ayudarle hoy en Amara Studio?", time: "09:10" },
+    { id: "c1", from: "agent", text: "Buenos días, María. ¿En qué podemos ayudarle hoy en Luma Studio?", time: "09:10" },
     { id: "c2", from: "user", text: "Quisiera confirmar mi cita de depilación láser", time: "09:12" },
     { id: "c3", from: "agent", text: "Su cita del 28 Jun está confirmada ✓ Le esperamos a las 10:30 AM en el local 26.", time: "09:15" },
   ],
@@ -195,12 +195,12 @@ export const chatMessages: Record<string, { id: string; from: "user" | "agent" |
 /* ---------- Boutique Products ---------- */
 
 export const products = [
-  { id: "prod-1", name: "Gel Calmante Post-Láser (Aloe + Bisabolol)", brand: "Amara Essentials", price: 18, category: "Post-Láser", recommended: true, image: "/product-gel.jpg" },
-  { id: "prod-2", name: "SPF 50+ Gel Transparente · Uso Diario", brand: "Amara Essentials", price: 28, category: "Protección", recommended: true, image: "/product-spf.jpg" },
-  { id: "prod-3", name: "Sérum Vitamina C + Niacinamida 10%", brand: "Amara Essentials", price: 45, category: "Skincare", recommended: false, image: "/product-vitc.jpg" },
-  { id: "prod-4", name: "Tratamiento Keraplant · Cabello Dañado", brand: "Amara Essentials", price: 35, category: "Hair Care", recommended: true, image: "/product-keraplant.jpg" },
-  { id: "prod-5", name: "Paquete 8 Sesiones Láser · Zona Pequeña", brand: "Amara Paquetes", price: 280, category: "Paquetes Láser", recommended: true, image: "/product-laser-pkg.jpg" },
-  { id: "prod-6", name: "Combo Cejas + Bozo · Hilo + Tinte", brand: "Amara Belleza", price: 22, category: "Paquetes Belleza", recommended: false, image: "/product-brow-pkg.jpg" },
+  { id: "prod-1", name: "Gel Calmante Post-Láser (Aloe + Bisabolol)", brand: "Luma Essentials", price: 18, category: "Post-Láser", recommended: true, image: "/product-gel.jpg" },
+  { id: "prod-2", name: "SPF 50+ Gel Transparente · Uso Diario", brand: "Luma Essentials", price: 28, category: "Protección", recommended: true, image: "/product-spf.jpg" },
+  { id: "prod-3", name: "Sérum Vitamina C + Niacinamida 10%", brand: "Luma Essentials", price: 45, category: "Skincare", recommended: false, image: "/product-vitc.jpg" },
+  { id: "prod-4", name: "Tratamiento Keraplant · Cabello Dañado", brand: "Luma Essentials", price: 35, category: "Hair Care", recommended: true, image: "/product-keraplant.jpg" },
+  { id: "prod-5", name: "Paquete 8 Sesiones Láser · Zona Pequeña", brand: "Luma Paquetes", price: 280, category: "Paquetes Láser", recommended: true, image: "/product-laser-pkg.jpg" },
+  { id: "prod-6", name: "Combo Cejas + Bozo · Hilo + Tinte", brand: "Luma Belleza", price: 22, category: "Paquetes Belleza", recommended: false, image: "/product-brow-pkg.jpg" },
 ];
 
 export const orders = [

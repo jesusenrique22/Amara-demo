@@ -58,7 +58,7 @@ export default function EvolutionPage() {
           <div className="mt-3 flex items-start gap-2 rounded-xl bg-surface-muted p-3 border border-border">
             <Info className="h-4 w-4 shrink-0 text-gold mt-0.5" />
             <p className="text-[10px] leading-relaxed text-muted">
-              Imágenes confidenciales de seguimiento. Visibles solo para ti y tu especialista en Amara Studio.
+              Imágenes confidenciales de seguimiento. Visibles solo para ti y tu especialista en Luma Studio.
             </p>
           </div>
         </div>

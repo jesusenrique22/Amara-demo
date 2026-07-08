@@ -20,7 +20,7 @@ import {
   Star,
   X,
 } from "lucide-react";
-import { AmaraLogo } from "@/components/brand/logo";
+import { LumaLogo } from "@/components/brand/logo";
 import { Button } from "@/components/ui/button";
 import {
   doctorUser,
@@ -42,7 +42,7 @@ function useSharedAppointments(): Appointment[] {
   const [appointments, setAppointments] = useState<Appointment[]>(() => {
     if (typeof window === "undefined") return doctorTodayAppointments;
     try {
-      const stored = localStorage.getItem("amara_appointments");
+      const stored = localStorage.getItem("luma_appointments");
       return stored ? JSON.parse(stored) : doctorTodayAppointments;
     } catch {
       return doctorTodayAppointments;
@@ -52,20 +52,20 @@ function useSharedAppointments(): Appointment[] {
   useEffect(() => {
     function refresh() {
       try {
-        const stored = localStorage.getItem("amara_appointments");
+        const stored = localStorage.getItem("luma_appointments");
         if (stored) setAppointments(JSON.parse(stored));
       } catch {}
     }
 
     // Listen for same-window changes dispatched by patient portal
-    window.addEventListener("amara_appointments_changed", refresh);
+    window.addEventListener("luma_appointments_changed", refresh);
     // Listen for cross-tab changes
     window.addEventListener("storage", (e) => {
-      if (e.key === "amara_appointments") refresh();
+      if (e.key === "luma_appointments") refresh();
     });
 
     return () => {
-      window.removeEventListener("amara_appointments_changed", refresh);
+      window.removeEventListener("luma_appointments_changed", refresh);
     };
   }, []);
 
@@ -505,8 +505,8 @@ export default function DoctorPage() {
       {/* Footer */}
       <div className="border-t border-border bg-white/95 px-5 py-3 backdrop-blur-sm">
         <div className="flex items-center justify-center gap-2">
-          <AmaraLogo size="sm" showText={false} />
-          <p className="text-xs text-muted">Portal Especialista · Amara Studio · v1.0</p>
+          <LumaLogo size="sm" showText={false} />
+          <p className="text-xs text-muted">Portal Especialista · Luma Studio · v1.0</p>
         </div>
       </div>
     </div>

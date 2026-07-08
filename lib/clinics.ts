@@ -31,12 +31,12 @@ export interface Clinic {
   portalEmailDomain: string;
 }
 
-export const amara: Clinic = {
-  id: "amara",
-  slug: "amara",
-  name: "Amara Studio",
+export const luma: Clinic = {
+  id: "luma",
+  slug: "luma",
+  name: "Luma Studio",
   tagline: "Depilación Láser & Estética · Maracaibo",
-  handle: "@amarastudio.ve",
+  handle: "@lumastudio.ve",
   category: "Salud/belleza",
   accent: "#E2DFD2",
   accentMuted: "rgba(226, 223, 210, 0.12)",
@@ -81,27 +81,28 @@ export const amara: Clinic = {
   city: "Maracaibo, Venezuela",
   phone: "+58 424 555-7526",
   whatsapp: "https://wa.me/584245557526",
-  instagram: "https://instagram.com/amarastudio.ve",
-  linktree: "https://linktr.ee/amarastudio",
+  instagram: "https://instagram.com/lumastudio.ve",
+  linktree: "https://linktr.ee/lumastudio",
   hours: "Lunes a sábado · 9:00 AM – 6:00 PM",
-  initials: "AM",
-  portalEmailDomain: "amara.studio",
+  initials: "LU",
+  portalEmailDomain: "luma.studio",
 };
 
-export const terracota = amara; // Alias para compatibilidad de importaciones
-export const clinics = [amara];
-export const defaultClinic = amara;
+export const amara = luma; // Alias legacy
+export const terracota = luma; // Alias para compatibilidad de importaciones
+export const clinics = [luma];
+export const defaultClinic = luma;
 
 export function getClinicBySlug(slug: string): Clinic | undefined {
-  return slug === amara.slug || slug === "terracota" ? amara : undefined;
+  return slug === luma.slug || slug === "terracota" || slug === "amara" ? luma : undefined;
 }
 
 export function getClinicById(id: string): Clinic | undefined {
-  return id === amara.id || id === "terracota" ? amara : undefined;
+  return id === luma.id || id === "terracota" || id === "amara" ? luma : undefined;
 }
 
 export function getClinicLocationLabel(_clinicId?: string): string {
-  return `${amara.name} · ${amara.address}`;
+  return `${luma.name} · ${luma.address}`;
 }
 
 export const experiencePillars = [

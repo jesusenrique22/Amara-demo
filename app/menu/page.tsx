@@ -2,11 +2,11 @@
 
 import Link from "next/link";
 import { ArrowLeft, ArrowRight, MapPin } from "lucide-react";
-import { AmaraLogo } from "@/components/brand/logo";
+import { LumaLogo } from "@/components/brand/logo";
 import { ServiceMenuView } from "@/components/menu/service-menu-view";
 import { ThemeToggle } from "@/components/layout/theme-toggle";
 import { menuStats } from "@/lib/service-menu";
-import { amara as clinic } from "@/lib/clinics";
+import { luma as clinic } from "@/lib/clinics";
 import { useTheme } from "@/lib/theme-context";
 
 export default function MenuPage() {
@@ -34,7 +34,7 @@ export default function MenuPage() {
         <div className="sand-texture pointer-events-none absolute inset-0 opacity-20" />
         <div className="relative text-center text-white">
           <div className="flex justify-center">
-            <AmaraLogo size="md" variant="dark" />
+            <LumaLogo size="md" variant="dark" />
           </div>
           <p className="mt-8 text-[10px] font-bold uppercase tracking-[0.35em] text-white/75">
             Brochure digital
@@ -82,9 +82,9 @@ export default function MenuPage() {
       </section>
 
       <footer className="border-t border-border px-5 pb-10 pt-8">
-        <AmaraLogo size="sm" variant={isDark ? "dark" : "light"} />
+        <LumaLogo size="sm" variant={isDark ? "dark" : "light"} />
         <p className="mt-4 text-xs text-muted">
-          Precios referenciales del brochure Amara Studio · {clinic.city}
+          Precios referenciales del brochure Luma Studio · {clinic.city}
         </p>
       </footer>
     </div>

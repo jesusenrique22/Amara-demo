@@ -23,14 +23,14 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "Amara Studio · Depilación Láser & Estética | Maracaibo",
+  title: "Luma Studio · Depilación Láser & Estética | Maracaibo",
   description:
     "Centro de depilación láser de última generación Alma Soprano y Láser Candela en Maracaibo. Servicios premium de cabello, uñas, cejas y maquillaje.",
   manifest: "/manifest.json",
   appleWebApp: {
     capable: true,
     statusBarStyle: "black-translucent",
-    title: "Amara Studio",
+    title: "Luma Studio",
   },
 };
 
@@ -57,7 +57,7 @@ export default function RootLayout({
       <head>
         <script
           dangerouslySetInnerHTML={{
-            __html: `(function(){try{var t=localStorage.getItem('amara-theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();`,
+            __html: `(function(){try{var t=localStorage.getItem('luma-theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();`,
           }}
         />
       </head>
